@@ -1115,39 +1115,21 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
     <p class="cuerpo">Uno por cada pregunta PICO que formules. Te devuelve una lista inicial de fuentes que cumplen el estándar: no es un catálogo cerrado, amplíala o ajústala con tu propia búsqueda si hace falta. No lo edites para pedir una conclusión; la sección 03 explica por qué.</p>
     <div class="copiar">
       <p class="kicker">Prompt · revisión de evidencia</p>
-      <pre id="prompt-text">Actúa como asistente de revisión de evidencia, no como analista. Tu única
-tarea es buscar y clasificar evidencia sobre la siguiente relación, formulada
-como pregunta PICO: [PEGAR AQUÍ tu pregunta — población/condición, factor,
-comparación, efecto esperado].
+      <pre id="prompt-text">Actúa como asistente de revisión de evidencia, no como analista. Tu única tarea es buscar y clasificar evidencia sobre la siguiente relación, formulada como pregunta PICO: [PEGAR AQUÍ tu pregunta — población/condición, factor, comparación, efecto esperado].
 
 Para cada fuente que encuentres, entrégame una tabla con estas columnas:
 
-1. Cita completa (autor, año, título) + DOI o URL de acceso abierto
-   verificable. Si no puedes verificar un DOI o URL real, no incluyas la
-   fuente — no inventes referencias.
-2. Tipo de afirmación: causal / de magnitud / basada en razonamiento sin
-   fuente.
-3. Categoría de evidencia según el Anexo I de la Directiva N.º
-   0001-2026-EF/50.01: (1) meta-análisis o experimental, (2)
-   cuasi-experimental, (3) observacional. Justifica en una frase por qué la
-   fuente cae en esa categoría.
-4. ¿Apoya o contradice la relación planteada? — busca activamente evidencia
-   que la contradiga o la matice, no solo la que la confirma. Si no
-   encuentras evidencia contraria, dilo explícitamente en vez de omitirlo.
-5. Un fragmento textual breve (máximo 2 líneas) de la fuente que sustente tu
-   clasificación — la cita literal, no un resumen tuyo.
+1. Cita completa (autor, año, título) + DOI o URL de acceso abierto verificable. Si no puedes verificar un DOI o URL real, no incluyas la fuente — no inventes referencias.
+2. Tipo de afirmación: causal / de magnitud / basada en razonamiento sin fuente.
+3. Categoría de evidencia según el Anexo I de la Directiva N.º 0001-2026-EF/50.01: (1) meta-análisis o experimental, (2) cuasi-experimental, (3) observacional. Justifica en una frase por qué la fuente cae en esa categoría.
+4. ¿Apoya o contradice la relación planteada? — busca activamente evidencia que la contradiga o la matice, no solo la que la confirma. Si no encuentras evidencia contraria, dilo explícitamente en vez de omitirlo.
+5. Un fragmento textual breve (máximo 2 líneas) de la fuente que sustente tu clasificación — la cita literal, no un resumen tuyo.
 
 Reglas:
-- No redactes una conclusión, recomendación, párrafo de síntesis, ni un
-  texto final. Esa parte la hago yo.
+- No redactes una conclusión, recomendación, párrafo de síntesis, ni un texto final. Esa parte la hago yo.
 - No completes ni «arregles» mi afirmación — repórtala tal cual la escribí.
-- Si no encuentras al menos una fuente de categoría 1 o 2, dilo — no bajes
-  el estándar completando con fuentes de categoría 3 sin advertirlo.
-- Prioriza organismos multilaterales (Banco Mundial, FMI, BID, OCDE),
-  revistas indexadas de primer nivel, o fuentes oficiales peruanas (INEI,
-  BCRP, MEF, ministerios). Las tesis y estudios de universidades (incluidas
-  las peruanas) sirven solo como complemento: indica su muestra y su
-  ámbito. Nunca blogs.</pre>
+- Si no encuentras al menos una fuente de categoría 1 o 2, dilo — no bajes el estándar completando con fuentes de categoría 3 sin advertirlo.
+- Prioriza organismos multilaterales (Banco Mundial, FMI, BID, OCDE), revistas indexadas de primer nivel, o fuentes oficiales peruanas (INEI, BCRP, MEF, ministerios). Las tesis y estudios de universidades (incluidas las peruanas) sirven solo como complemento: indica su muestra y su ámbito. Nunca blogs.</pre>
       <button class="boton secundario" type="button" data-copiar="prompt-text">Copiar el prompt</button>
       <span class="hecho" aria-live="polite"></span>
     </div>
@@ -1183,9 +1165,7 @@ Reglas:
 Fecha: [cuándo la revisaste]
 
 1. Mi lectura (leyendo la fuente original)
-   > [tu propia interpretación de por qué esta fuente es relevante, en tus
-   > palabras — escríbela leyendo el original en su DOI o URL, antes de
-   > volver a mirar la fila que te dio la IA sobre esta fuente]
+   > [tu propia interpretación de por qué esta fuente es relevante, en tus palabras — escríbela leyendo el original en su DOI o URL, antes de volver a mirar la fila que te dio la IA sobre esta fuente]
 
 2. Lo que devolvió la IA
    [pega aquí la fila de la tabla que te dio, sin editar]
