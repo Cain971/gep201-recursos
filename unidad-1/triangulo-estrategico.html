@@ -1036,7 +1036,11 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   /* el triángulo: quien lo usa ve de un vistazo los tres vértices del marco y que el valor público sale de
      alinearlos. El SVG solo dibuja los lados (sin texto); los rótulos son HTML, en las tres esquinas y al
      centro. Candidata al núcleo («triángulo», 2026-12-05). */
-  .triangulo { position: relative; width: 100%; max-width: 30rem; margin: var(--space-5) auto; padding: 2.4em 0 2.6em; font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; }
+  /* las etiquetas de la cabeza: la más larga («Mark H. Moore · Harvard Kennedy School») no cabe en una línea a
+     320 px y la etiqueta del núcleo no se parte (puerta, 2026-12-05: desborde de 362 px); aquí se parten */
+  .cabeza .etiquetas .etiqueta { white-space: normal; max-width: 100%; text-align: left; justify-content: flex-start; }
+
+  .triangulo { position: relative; width: 100%; max-width: 26rem; margin: var(--space-5) auto; padding: 2.4em 0 2.6em; font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; }
   .triangulo svg { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; overflow: visible; }
   .triangulo polygon { fill: none; stroke: var(--mark); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
   .triangulo .vertice { position: absolute; margin: 0; color: var(--ink); font-weight: 500; line-height: 1.25; max-width: 48%; }
