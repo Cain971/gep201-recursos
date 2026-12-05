@@ -1090,6 +1090,9 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
 .calculadora .resultado b { color: var(--accent-ink); }
 .calculadora .aviso { margin: 0; font-size: var(--size-meta); color: var(--ink-soft); }
 
+/* Las referencias: las URL largas se parten dentro de la columna (en el celular desbordaban) */
+.seccion li a, .fuente a { overflow-wrap: anywhere; }
+
 </style>
 </head>
 <body>
@@ -1101,7 +1104,7 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
     <p class="kicker">GEP201 <span class="sub">· El curso</span></p>
     <h1 class="titulo">Al terminar, podrás defender un programa presupuestal con evidencia, costos e indicadores</h1>
     <p class="entrada">Curso obligatorio de la mención en Gestión Pública (Facultad de Gestión y Alta Dirección, PUCP): 2 créditos, IX ciclo. Requisito: GEP310 Gestión Pública.</p>
-    <nav class="anclas" aria-label="En esta página"><a href="#resultados">Resultados</a><a href="#organizacion">Unidades</a><a href="#evaluacion">Evaluación</a><a href="#reglas">Reglas</a></nav>
+    <nav class="anclas" aria-label="En esta página"><a href="#resultados">Resultados</a><a href="#organizacion">Unidades</a><a href="#evaluacion">Evaluación</a><a href="#reglas">Reglas</a><a href="#lecturas">Lecturas</a></nav>
   </header>
   <section class="seccion" id="resultados">
     <p class="kicker">Paso 1 · Resultados de aprendizaje</p>
@@ -1161,6 +1164,19 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
     <h2 class="titulo">En este curso se toma nota a mano y se declara el uso de IA</h2>
     <div class="tarjetas" style="--n: 2; --filas: 2"><div class="tarjeta"><p class="nombre">Apuntes a mano</p><p>En clase se toman apuntes a mano, sin laptops ni tablets, salvo autorización o un ajuste razonable justificado. La evidencia muestra que escribir a mano favorece un procesamiento más profundo (Mueller y Oppenheimer, 2014).</p></div><div class="tarjeta"><p class="nombre">Celulares en la canasta</p><p>Al inicio de cada sesión, los celulares se dejan en una canasta. Si se necesita atender una llamada, se sale del aula; una comunicación urgente se avisa al empezar.</p></div><div class="tarjeta"><p class="nombre">Uso de IA declarado</p><p>La IA puede ser una herramienta de apoyo, pero no reemplaza el análisis que se evalúa. Cada entrega declara qué herramienta se usó y para qué; omitirlo es una falta a la integridad académica.</p></div><div class="tarjeta"><p class="nombre">Asistencia</p><p>La asistencia puntual es obligatoria. Faltar al 30 % o más de las clases inhabilita para rendir la evaluación final.</p></div></div>
     <p class="fuente">Fuente: sílabo de GEP201, 2026-2, uso de inteligencia artificial y normas de trabajo en clase; Reglamento de la FGAD, art. 33.</p>
+  </section>
+
+  <section class="seccion" id="lecturas">
+    <p class="kicker">Paso 5 · Lecturas</p>
+    <h2 class="titulo">Las lecturas que sostienen el curso</h2>
+    <ul class="cuerpo">
+      <li>Robinson, M. y Last, D. (2009). Un modelo básico de presupuestación por resultados. Fondo Monetario Internacional, Departamento de Finanzas Públicas. <a href="https://www.imf.org/-/media/websites/imf/imported-publications/external/spanish/pubs/ft/tnm/2009/_tnm0901s.pdf">https://www.imf.org/-/media/websites/imf/imported-publications/external/spanish/pubs/ft/tnm/2009/_tnm0901s.pdf</a> <span class="nota">Original en inglés: A basic model of performance-based budgeting (Technical Notes and Manuals 09/01), https://doi.org/10.5089/9781462320271.005</span></li>
+      <li>Robinson, M. (2007). Performance budgeting models and mechanisms. En M. Robinson (Ed.), Performance budgeting: Linking funding and results (pp. 1–18). Palgrave Macmillan. <a href="https://doi.org/10.1057/9781137001528_1">https://doi.org/10.1057/9781137001528_1</a> <span class="nota">Sin versión abierta.</span></li>
+      <li>Mackay, K. (2007). Cómo crear sistemas de SyE que contribuyan a un buen gobierno. Banco Mundial, Grupo de Evaluación Independiente. <a href="https://documents1.worldbank.org/curated/en/644861468140940983/pdf/Como-crear-sistemas-de-SyE-que-contribuyan-a-un-buen-gobierno.pdf">https://documents1.worldbank.org/curated/en/644861468140940983/pdf/Como-crear-sistemas-de-SyE-que-contribuyan-a-un-buen-gobierno.pdf</a> <span class="nota">Original en inglés: How to build M&amp;E systems to support better government, https://doi.org/10.1596/978-0-8213-7191-6</span></li>
+      <li>Moore, M. H. (1995). Creating public value: Strategic management in government. Harvard University Press. <a href="https://www.hup.harvard.edu/books/9780674175587">https://www.hup.harvard.edu/books/9780674175587</a> <span class="nota">Libro, sin DOI ni versión abierta.</span></li>
+      <li>Mueller, P. A. y Oppenheimer, D. M. (2014). The pen is mightier than the keyboard: Advantages of longhand over laptop note taking. Psychological Science, 25(6), 1159–1168. <a href="https://doi.org/10.1177/0956797614524581">https://doi.org/10.1177/0956797614524581</a> <span class="nota">Sin versión abierta.</span></li>
+      <li>Barber, M. (2013). The good news from Pakistan: How a revolutionary new approach to education reform in Punjab shows the way forward for Pakistan and development aid everywhere. Reform. <a href="https://web.archive.org/web/20130911152959/http://www.reform.co.uk/resources/0000/0688/The_good_news_from_Pakistan_final.pdf">https://web.archive.org/web/20130911152959/http://www.reform.co.uk/resources/0000/0688/The_good_news_from_Pakistan_final.pdf</a> <span class="nota">Copia archivada del sitio de Reform (la original ya no está en línea).</span></li>
+    </ul>
   </section>
 </main>
 <footer class="pagina-pie">Gestión Financiera del Estado · Facultad de Gestión y Alta Dirección · PUCP<br>Contacto: <a href="mailto:jpsilva@pucp.edu.pe">jpsilva@pucp.edu.pe</a><br>Fuentes del curso: organismos multilaterales, revistas indexadas y fuentes oficiales peruanas; lo que no tiene fuente verificada se marca «basado en razonamiento».<br>Actualizado el 4 de diciembre de 2026</footer>

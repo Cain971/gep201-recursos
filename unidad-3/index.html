@@ -1090,6 +1090,9 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
 .calculadora .resultado b { color: var(--accent-ink); }
 .calculadora .aviso { margin: 0; font-size: var(--size-meta); color: var(--ink-soft); }
 
+/* Las referencias: las URL largas se parten dentro de la columna (en el celular desbordaban) */
+.seccion li a, .fuente a { overflow-wrap: anywhere; }
+
 </style>
 </head>
 <body>
@@ -1101,7 +1104,7 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
     <p class="kicker">GEP201 <span class="sub">· Unidad III · Sistema Nacional de Presupuesto Público</span></p>
     <h1 class="titulo">Sin reglas fiscales no hay espacio para gastar mejor</h1>
     <p class="entrada">¿Cómo decide el Estado peruano su presupuesto y qué lo limita? 2 horas del curso; en la edición 2026-2, la sesión 6.</p>
-    <nav class="anclas" aria-label="En esta página"><a href="#temas">Temas</a><a href="#materiales">Materiales</a></nav>
+    <nav class="anclas" aria-label="En esta página"><a href="#temas">Temas</a><a href="#materiales">Materiales</a><a href="#lecturas">Lecturas</a></nav>
   </header>
   <section class="seccion" id="temas">
     <p class="kicker">Qué se ve</p>
@@ -1137,6 +1140,14 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
         <span class="desc">Los 7 puntos completos de la finalidad del PPR, y cómo el Perú lo adoptó desde 2008 — de 9 a 89 programas presupuestales.</span>
         <span class="uso">Usada en la sesión 6 · 2026-2</span>
       </a></li>
+    </ul>
+  </section>
+
+  <section class="seccion" id="lecturas">
+    <p class="kicker">Para leer</p>
+    <h2 class="titulo">Las lecturas de la unidad</h2>
+    <ul class="cuerpo">
+      <li>Robinson, M. y Last, D. (2009). Un modelo básico de presupuestación por resultados. Fondo Monetario Internacional, Departamento de Finanzas Públicas. <a href="https://www.imf.org/-/media/websites/imf/imported-publications/external/spanish/pubs/ft/tnm/2009/_tnm0901s.pdf">https://www.imf.org/-/media/websites/imf/imported-publications/external/spanish/pubs/ft/tnm/2009/_tnm0901s.pdf</a> <span class="nota">Original en inglés: A basic model of performance-based budgeting (Technical Notes and Manuals 09/01), https://doi.org/10.5089/9781462320271.005</span></li>
     </ul>
   </section>
 </main>

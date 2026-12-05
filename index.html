@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Materiales de clase · GEP201</title>
-<!-- Construido con base-visual (herramientas/ensamblar.py) desde portada-recursos.plantilla.html: no se edita aquí; se edita la plantilla y se vuelve a construir. -->
+<title>GEP201 · Gestión Financiera del Estado · PUCP</title>
+<!-- Construido con base-visual (herramientas/ensamblar.py) desde index.plantilla.html: no se edita aquí; se edita la plantilla y se vuelve a construir. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1030,182 +1030,116 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 }
 </style>
 <style>
-  /* La lista de materiales: quien la usa busca lo de su sesión y entra. Cada fila es un solo enlace, con el
-     tipo en la voz del aparato (F3), separada por un filete fino. Candidata al núcleo (base-visual/pendientes.md). */
-  .materiales { display: grid; margin: 0; padding: 0; list-style: none; max-width: none; }
-  .materiales > li { margin: 0; border-top: 1px solid var(--line); }
-  .materiales > li:first-child { border-top: 0; }
-  .materiales a { display: grid; gap: var(--space-1) var(--space-4); min-height: var(--tap); padding-block: var(--space-3); color: inherit; text-decoration: none; }
-  .materiales .tipo { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-  .materiales .nombre { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: var(--leading-tight); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--mark); text-underline-offset: .15em; }
-  .materiales a:hover .nombre { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
-  .materiales .desc { color: var(--ink-soft); line-height: 1.45; max-width: var(--measure); }
-  .seccion > .materiales { margin-top: calc(-1 * var(--space-2)); }
-  /* Desde el ancho de una tablet, el tipo en su columna y el texto alineado en la otra */
-  @media (min-width: 44rem) {
-    .materiales a { grid-template-columns: 8.5rem minmax(0, 1fr); }
-    .materiales .tipo { padding-top: .3em; }
-    .materiales .nombre, .materiales .desc { grid-column: 2; }
-    .materiales .tipo { grid-column: 1; grid-row: 1; }
-  }
+/* Sitio GEP201 — lo propio del sitio, solo con tokens (var(--…)). construir.py lo pone en el <style> de cada
+   página. Candidatas al núcleo (anotadas en base-visual/pendientes.md cuando un segundo sitio las pida):
+   la navegación del sitio, la lista de materiales y la ficha-enlace. */
+
+/* La navegación del sitio: quien llega se ubica y salta a otra página. En la voz del aparato (F3), en la barra
+   de la página (no fija). «Unidades» despliega las seis con <details>: funciona sin JS. */
+.sitio-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); }
+.sitio-nav > a, .sitio-nav summary { display: inline-flex; align-items: center; min-height: var(--tap); }
+.sitio-nav .marca { font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: .06em; }
+.sitio-nav [aria-current="page"] { color: var(--ink); text-decoration-thickness: 2px; }
+.sitio-unidades { position: relative; }
+.sitio-unidades > summary { cursor: pointer; list-style: none; color: var(--accent-ink); text-decoration: underline; text-underline-offset: .15em; }
+.sitio-unidades > summary::-webkit-details-marker { display: none; }
+.sitio-unidades > summary::after { content: " ▾"; color: var(--ink-soft); }
+.sitio-unidades > ul { position: absolute; z-index: 2; top: 100%; left: 0; min-width: 16rem; margin: 0; padding: var(--space-2) var(--space-3); list-style: none; background: var(--paper); border: 1px solid var(--mark); border-radius: var(--radius); }
+.sitio-unidades > ul a { display: flex; align-items: center; min-height: var(--tap); }
+
+/* La lista de materiales (de la portada «Materiales de clase», 2026-09): quien la usa busca una presentación o
+   una guía y entra. Cada fila es un solo enlace, con el tipo en la voz del aparato, separada por un filete. */
+.materiales { display: grid; margin: 0; padding: 0; list-style: none; max-width: none; }
+.materiales > li { margin: 0; border-top: 1px solid var(--line); }
+.materiales > li:first-child { border-top: 0; }
+.materiales a { display: grid; gap: var(--space-1) var(--space-4); min-height: var(--tap); padding-block: var(--space-3); color: inherit; text-decoration: none; }
+.materiales .tipo { font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.materiales .nombre { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: var(--leading-tight); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--mark); text-underline-offset: .15em; }
+.materiales a:hover .nombre { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+.materiales .desc { color: var(--ink-soft); line-height: 1.45; max-width: var(--measure); }
+.materiales .uso { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-faint); }
+@media (min-width: 44rem) {
+  .materiales a { grid-template-columns: 8.5rem minmax(0, 1fr); }
+  .materiales .tipo { grid-column: 1; grid-row: 1; padding-top: .3em; }
+  .materiales .nombre, .materiales .desc, .materiales .uso { grid-column: 2; }
+}
+
+/* La ficha-enlace: quien llega elige por dónde entrar. Toda la ficha es el enlace. */
+a.tarjeta { color: inherit; text-decoration: none; min-height: var(--tap); }
+a.tarjeta .nombre { text-decoration: underline; text-decoration-color: var(--mark); text-underline-offset: .15em; }
+a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
+.tarjetas.apiladas { grid-template-columns: minmax(0, 1fr); }
+
+/* La cifra de la carátula, con su lectura al lado (en el celular, debajo) */
+.cifra-campo > .lectura-cifra { grid-column: 6 / 13; display: grid; gap: var(--space-3); align-content: start; }
+.lectura-cifra > * { margin: 0; }
+@media (max-width: 44rem) { .cifra-campo > .lectura-cifra { grid-column: 1 / -1; } }
+
+/* Las seis unidades, en el eje: el número romano cuelga en el margen */
+.unidades-lista { list-style: upper-roman; }
+.unidades-lista > li + li { margin-top: var(--space-3); }
+
+/* La calculadora: quien lleva el curso prueba su nota. Sin JS se lee la fórmula; con JS, calcula. */
+.calculadora { display: grid; gap: var(--space-4); }
+.calculadora fieldset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; border: 0; }
+.calculadora legend { padding: 0 0 var(--space-2); font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.calculadora label { display: grid; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--size-meta); }
+.calculadora input { min-height: var(--tap); width: 100%; padding: 0 var(--space-2); font: inherit; font-size: var(--size-body); color: var(--ink); background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius); }
+.calculadora input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calculadora .resultado { margin: 0; font-size: var(--step-1); }
+.calculadora .resultado b { color: var(--accent-ink); }
+.calculadora .aviso { margin: 0; font-size: var(--size-meta); color: var(--ink-soft); }
+
+/* Las referencias: las URL largas se parten dentro de la columna (en el celular desbordaban) */
+.seccion li a, .fuente a { overflow-wrap: anywhere; }
+
 </style>
 </head>
 <body>
-<header class="pagina-barra">
+<header class="pagina-barra"><nav class="sitio-nav" aria-label="Sitio"><a class="marca" href="./" aria-current="page">GEP201</a><a href="curso/">El curso</a><details class="sitio-unidades"><summary>Unidades</summary><ul><li><a href="unidad-1/">I · Introducción</a></li><li><a href="unidad-2/">II · Fundamentos</a></li><li><a href="unidad-3/">III · Sistema de presupuesto</a></li><li><a href="unidad-4/">IV · PpR y seguimiento</a></li><li><a href="unidad-5/">V · Evaluación</a></li><li><a href="unidad-6/">VI · Consensos y capacidad</a></li></ul></details><a href="ediciones/">Ediciones</a></nav>
   <button id="theme-btn" class="boton secundario" type="button">Tema</button>
 </header>
 <main class="pagina">
   <header class="cabeza">
-    <p class="kicker">GEP201 <span class="sub">· Gestión Financiera del Estado</span></p>
-    <h1 class="titulo">Materiales de clase</h1>
-    <p class="entrada">Presentaciones y guías de cada sesión, en el orden en que se dictaron. Se van agregando conforme avanza el semestre.</p>
-    <nav class="anclas" aria-label="Sesiones">
-      <a href="#sesion-3">3 · Triángulo</a>
-      <a href="#sesion-4">4 · Condición</a>
-      <a href="#sesion-5">5 · Modelo</a>
-      <a href="#sesion-6">6 · Reglas fiscales</a>
-      <a href="#sesion-7">7 · PpR</a>
-      <a href="#sesion-8">8 · Programas</a>
-      <a href="#sesion-9">9 · Teoría de cambio</a>
-      <a href="#sesion-10">10 · Seguimiento</a>
-      <a href="#sesion-11">11 · La Señal</a>
-    </nav>
+    <p class="kicker">GEP201 <span class="sub">· Gestión Financiera del Estado · PUCP</span></p>
+    <h1 class="titulo">Cuentas sostenibles para llegar primero a quienes no están en la mesa.</h1>
+    <p class="entrada">En GEP201 estudiamos cómo el Estado decide su presupuesto: cómo cuidar la sostenibilidad fiscal y, a la vez, asignar según las prioridades de las personas, sobre todo de quienes tienen menos oportunidades, y comprobar si el gasto les cambió la vida.</p>
   </header>
-
-  <section class="seccion" id="sesion-3">
-    <p class="kicker">Sesión 3 <span class="sub">· 2 de setiembre</span></p>
-    <h2 class="titulo">Triángulo estratégico</h2>
-    <ul class="materiales">
-      <li><a href="unidad-1/triangulo-estrategico.html">
-        <span class="tipo">Guía</span>
-        <span class="nombre">El triángulo estratégico de la política pública</span>
-        <span class="desc">Marco de Moore, los tres vértices, casos aplicados y ejercicios de comprensión.</span>
-      </a></li>
-    </ul>
+  <section class="seccion" id="cifra">
+    <p class="kicker">La cifra</p>
+    <h2 class="titulo">Lo que el Perú decidió gastar en 2027</h2>
+    <div class="cifra-campo">
+      <div class="cifra-dato"><p class="cifra">266 506</p><p class="cifra-nota"><b>Millones de soles.</b></p></div>
+      <div class="lectura-cifra"><p class="cuerpo">Lo que el Perú decidió gastar en 2027. La pregunta del curso es a quién le cambia la vida cada sol.</p><p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.º 32750, Ley de Presupuesto del Sector Público para el Año Fiscal 2027, art. 1.1 (S/ 266 506 316 735)</a> (El Peruano, 2 de diciembre de 2026; consultada el 4 de diciembre de 2026).</p><p class="uso"><a href="unidad-3/">Se estudia en la Unidad III</a></p></div>
+    </div>
   </section>
 
-  <section class="seccion" id="sesion-4">
-    <p class="kicker">Sesión 4 <span class="sub">· 9 de setiembre</span></p>
-    <h2 class="titulo">Condición de interés</h2>
-    <ul class="materiales">
-      <li><a href="unidad-2/condicion-de-interes.html">
-        <span class="tipo">Guía</span>
-        <span class="nombre">La condición de interés</span>
-        <span class="desc">Qué es según la Directiva del MEF, las tres secciones (definición, relevancia, magnitud), de dónde salen las fuentes y un autochequeo del borrador.</span>
-      </a></li>
-    </ul>
+  <section class="seccion" id="puertas">
+    <p class="kicker">Tres puertas</p>
+    <h2 class="titulo">Elige por dónde entrar</h2>
+    <div class="tarjetas" style="--n: 3; --filas: 2"><a class="tarjeta" href="ediciones/2026-2/"><p class="nombre">Llevo el curso</p><p>La edición 2026-2 terminó. La próxima, cuando se confirme.</p></a><a class="tarjeta" href="curso/"><p class="nombre">Quiero saber de qué va</p><p>Qué se aprende, cómo se organiza y cómo se evalúa.</p></a><a class="tarjeta" href="ediciones/"><p class="nombre">Quiero ver una edición pasada</p><p>Las sesiones, materiales y entregas de cada semestre.</p></a></div>
   </section>
 
-  <section class="seccion" id="sesion-5">
-    <p class="kicker">Sesión 5 <span class="sub">· 16 de setiembre</span></p>
-    <h2 class="titulo">Modelo explicativo</h2>
-    <ul class="materiales">
-      <li><a href="unidad-3/cadena-desde-la-solucion.html">
-        <span class="tipo">Guía</span>
-        <span class="nombre">Riesgos de construir la cadena causal desde la solución</span>
-        <span class="desc">El vicio de partir de una intervención ya decidida y armar la cadena de resultados hacia atrás. Caso anemia + caso extorsión y sicariato (normas oficiales 2025-2026).</span>
-      </a></li>
-      <li><a href="unidad-3/revision-de-evidencia-con-ia.html">
-        <span class="tipo">Guía</span>
-        <span class="nombre">Un asistente de evidencia, no un analista</span>
-        <span class="desc">Prompt copiable para revisar evidencia con IA sin volverla caja negra, más el método de bitácora (tu lectura primero, contraste, decisión) y un autochequeo.</span>
-      </a></li>
-    </ul>
+  <section class="seccion" id="unidades">
+    <p class="kicker">El recorrido del curso</p>
+    <h2 class="titulo">Del problema público al presupuesto que lo atiende, en seis unidades</h2>
+    <ol class="cuerpo unidades-lista">
+      <li><b><a href="unidad-1/">Introducción</a></b> <span class="nota">Una política pública funciona solo si es técnicamente correcta, se puede operar y tiene respaldo. 1 presentación y 1 guía.</span></li>
+      <li><b><a href="unidad-2/">Fundamentos para el diseño de políticas públicas efectivas</a></b> <span class="nota">Un buen programa empieza por medir el problema en personas, no por la solución. 3 guías.</span></li>
+      <li><b><a href="unidad-3/">Sistema Nacional de Presupuesto Público</a></b> <span class="nota">Sin reglas fiscales no hay espacio para gastar mejor. 1 presentación y 2 guías.</span></li>
+      <li><b><a href="unidad-4/">Presupuesto por resultados y seguimiento del desempeño</a></b> <span class="nota">Un programa presupuestal es una apuesta causal con presupuesto, metas e indicadores. 5 presentaciónes y 2 guías.</span></li>
+      <li><b><a href="unidad-5/">Evaluación de intervenciones y uso de evidencia en la gestión</a></b> <span class="nota">Saber cuánto cambió no es saber qué lo causó. 1 presentación.</span></li>
+      <li><b><a href="unidad-6/">Consensos y capacidad para implementar políticas públicas</a></b> <span class="nota">Una reforma correcta fracasa si no construye consensos ni capacidad para ejecutarla. 1 presentación.</span></li>
+    </ol>
   </section>
 
-  <section class="seccion" id="sesion-6">
-    <p class="kicker">Sesión 6 <span class="sub">· 23 de setiembre</span></p>
-    <h2 class="titulo">Sistema de presupuesto y reglas fiscales</h2>
-    <ul class="materiales">
-      <li><a href="unidad-3/deck-sistema-presupuesto-reglas-fiscales.html">
-        <span class="tipo">Presentación</span>
-        <span class="nombre">Sistema de presupuesto público y reglas fiscales</span>
-        <span class="desc">La presentación de la sesión.</span>
-      </a></li>
-      <li><a href="unidad-3/1990-y-las-reglas-fiscales.html">
-        <span class="tipo">Guía</span>
-        <span class="nombre">1990 y las reglas fiscales</span>
-        <span class="desc">El Fujishock producto por producto, y el argumento técnico completo (FMI) de por qué importan el déficit y la deuda — más el ejercicio del Consejo Fiscal.</span>
-      </a></li>
-      <li><a href="unidad-3/que-es-y-de-donde-viene-el-ppr.html">
-        <span class="tipo">Guía</span>
-        <span class="nombre">Qué es y de dónde viene el PPR</span>
-        <span class="desc">Los 7 puntos completos de la finalidad del PPR, y cómo el Perú lo adoptó desde 2008 — de 9 a 89 programas presupuestales.</span>
-      </a></li>
-    </ul>
-  </section>
-
-  <section class="seccion" id="sesion-7">
-    <p class="kicker">Sesión 7 <span class="sub">· 30 de setiembre</span></p>
-    <h2 class="titulo">Presupuesto por resultados</h2>
-    <ul class="materiales">
-      <li><a href="unidad-3/deck-introduccion-ppr.html">
-        <span class="tipo">Presentación</span>
-        <span class="nombre">Presupuesto por resultados: qué es y cómo se aplica</span>
-        <span class="desc">Motivación, modelos y mecanismos del presupuesto por resultados.</span>
-      </a></li>
-    </ul>
-  </section>
-
-  <section class="seccion" id="sesion-8">
-    <p class="kicker">Sesión 8 <span class="sub">· 7 de octubre</span></p>
-    <h2 class="titulo">Programas presupuestales</h2>
-    <ul class="materiales">
-      <li><a href="unidad-4/deck-programas-presupuestales.html">
-        <span class="tipo">Presentación</span>
-        <span class="nombre">Programas presupuestales</span>
-        <span class="desc">Qué es un programa presupuestal y cómo se pasa del dato a la causa.</span>
-      </a></li>
-    </ul>
-  </section>
-
-  <section class="seccion" id="sesion-9">
-    <p class="kicker">Sesión 9 <span class="sub">· 21 de octubre</span></p>
-    <h2 class="titulo">Modelo prescriptivo y teoría de cambio</h2>
-    <ul class="materiales">
-      <li><a href="unidad-4/deck-prescriptivo-teoria-cambio.html">
-        <span class="tipo">Presentación</span>
-        <span class="nombre">De las causas a la intervención</span>
-        <span class="desc">Modelo prescriptivo y teoría de cambio, con el caso de la seguridad vial.</span>
-      </a></li>
-    </ul>
-  </section>
-
-  <section class="seccion" id="sesion-10">
-    <p class="kicker">Sesión 10 <span class="sub">· 28 de octubre</span></p>
-    <h2 class="titulo">El seguimiento como motor de la reforma</h2>
-    <ul class="materiales">
-      <li><a href="unidad-4/deck-seguimiento-motor-reforma.html">
-        <span class="tipo">Presentación</span>
-        <span class="nombre">El seguimiento como motor de la reforma</span>
-        <span class="desc">Punjab, el motor medir-decidir-actuar, por qué seguir no es evaluar, cuando el motor falla y el Semáforo Escuela.</span>
-      </a></li>
-      <li><a href="unidad-4/lectura-barber-punjab.html">
-        <span class="tipo">Guía</span>
-        <span class="nombre">Barber con lupa</span>
-        <span class="desc">Guía de lectura de Barber (2013) sobre la reforma educativa de Punjab.</span>
-      </a></li>
-      <li><a href="unidad-4/evaluacion-de-impacto.html">
-        <span class="tipo">Guía</span>
-        <span class="nombre">Saber cuánto no es saber qué lo causó</span>
-        <span class="desc">Qué es un contrafactual, por qué el «antes y después» engaña, los métodos de evaluación de impacto y una lista de control para tu trabajo.</span>
-      </a></li>
-    </ul>
-  </section>
-
-  <section class="seccion" id="sesion-11">
-    <p class="kicker">Sesión 11 <span class="sub">· 4 de noviembre</span></p>
-    <h2 class="titulo">Documental «La Señal»</h2>
-    <ul class="materiales">
-      <li><a href="unidad-4/deck-sesion-11-la-senal.html">
-        <span class="tipo">Presentación</span>
-        <span class="nombre">La Señal: diseñar desde la realidad</span>
-        <span class="desc">La tarea del informe (una dimensión, una herramienta del PpR) y las preguntas para conversar sobre la calidad del gasto.</span>
-      </a></li>
-    </ul>
+  <section class="seccion" id="conversar">
+    <p class="kicker">Para conversar · diciembre 2026</p>
+    <h2 class="titulo">Las prioridades nacionales se aprobarán antes de repartir el presupuesto</h2>
+    <div class="tarjeta"><p class="nombre">Las prioridades nacionales se aprobarán antes de repartir el presupuesto</p><p>La Ley de Presupuesto 2027 incorpora el enfoque de presupuesto top-down: el Consejo de Ministros aprueba, a propuesta del MEF, las prioridades de alcance nacional a más tardar el 31 de marzo de 2027, y con ellas se programa y formula el presupuesto de 2028. Por qué importa: es un momento formal para decidir qué va primero antes de asignar.</p><p class="fuente">Fuente: <a href="https://cdn.www.gob.pe/uploads/document/file/11065135/8891064-ley-n-32750.pdf">Ley N.º 32750, arts. 46 y 47.2</a>. <a href="unidad-3/">Se estudia en la Unidad III</a>.</p></div>
   </section>
 </main>
-<footer class="pagina-pie">GEP201 · PUCP · Juan Pablo Silva Macher</footer>
+<footer class="pagina-pie">Gestión Financiera del Estado · Facultad de Gestión y Alta Dirección · PUCP<br>Contacto: <a href="mailto:jpsilva@pucp.edu.pe">jpsilva@pucp.edu.pe</a><br>Fuentes del curso: organismos multilaterales, revistas indexadas y fuentes oficiales peruanas; lo que no tiene fuente verificada se marca «basado en razonamiento».<br>Actualizado el 4 de diciembre de 2026</footer>
 <script data-bv="nucleo/pagina.js" data-version="1.4.0">
 /* base-visual · núcleo · página (JS) — v1.4.0 (Etapa 3: el marco de un recurso y de una app)
    Lo que hace una página del núcleo (un recurso o una app; skill recurso-interactivo). Cada parte no hace
@@ -1298,5 +1232,6 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   });
 })();
 </script>
+
 </body>
 </html>

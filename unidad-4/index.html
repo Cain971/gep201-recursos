@@ -1090,6 +1090,9 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
 .calculadora .resultado b { color: var(--accent-ink); }
 .calculadora .aviso { margin: 0; font-size: var(--size-meta); color: var(--ink-soft); }
 
+/* Las referencias: las URL largas se parten dentro de la columna (en el celular desbordaban) */
+.seccion li a, .fuente a { overflow-wrap: anywhere; }
+
 </style>
 </head>
 <body>
@@ -1101,7 +1104,7 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
     <p class="kicker">GEP201 <span class="sub">· Unidad IV · Presupuesto por resultados y seguimiento del desempeño</span></p>
     <h1 class="titulo">Un programa presupuestal es una apuesta causal con presupuesto, metas e indicadores</h1>
     <p class="entrada">¿Cómo se vincula el presupuesto con los resultados y cómo se sigue el desempeño? 10 horas del curso; en la edición 2026-2, las sesiones 7, 8, 9, 10 y 11.</p>
-    <nav class="anclas" aria-label="En esta página"><a href="#temas">Temas</a><a href="#materiales">Materiales</a></nav>
+    <nav class="anclas" aria-label="En esta página"><a href="#temas">Temas</a><a href="#materiales">Materiales</a><a href="#lecturas">Lecturas</a></nav>
   </header>
   <section class="seccion" id="temas">
     <p class="kicker">Qué se ve</p>
@@ -1162,6 +1165,15 @@ a.tarjeta:hover .nombre { text-decoration-color: currentColor; }
         <span class="desc">La tarea del informe (una dimensión, una herramienta del PpR) y las preguntas para conversar sobre la calidad del gasto.</span>
         <span class="uso">Usada en la sesión 11 · 2026-2</span>
       </a></li>
+    </ul>
+  </section>
+
+  <section class="seccion" id="lecturas">
+    <p class="kicker">Para leer</p>
+    <h2 class="titulo">Las lecturas de la unidad</h2>
+    <ul class="cuerpo">
+      <li>Robinson, M. (2007). Performance budgeting models and mechanisms. En M. Robinson (Ed.), Performance budgeting: Linking funding and results (pp. 1–18). Palgrave Macmillan. <a href="https://doi.org/10.1057/9781137001528_1">https://doi.org/10.1057/9781137001528_1</a> <span class="nota">Sin versión abierta.</span></li>
+      <li>Barber, M. (2013). The good news from Pakistan: How a revolutionary new approach to education reform in Punjab shows the way forward for Pakistan and development aid everywhere. Reform. <a href="https://web.archive.org/web/20130911152959/http://www.reform.co.uk/resources/0000/0688/The_good_news_from_Pakistan_final.pdf">https://web.archive.org/web/20130911152959/http://www.reform.co.uk/resources/0000/0688/The_good_news_from_Pakistan_final.pdf</a> <span class="nota">Copia archivada del sitio de Reform (la original ya no está en línea).</span></li>
     </ul>
   </section>
 </main>
