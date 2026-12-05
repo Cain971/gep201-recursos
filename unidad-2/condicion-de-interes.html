@@ -1134,10 +1134,17 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
     <p class="kicker">Paso 3 · Las tres partes de la sección</p>
     <h2 class="titulo">Descripción · Relevancia · Indicador</h2>
     <p class="cuerpo">El Anexo II de la Directiva fija la estructura de la sección de la condición de interés en el documento de diseño. La <b>magnitud</b> ya no es una parte aparte: se sustenta dentro de la relevancia.</p>
-    <div class="tarjetas" style="--n: 3; --filas: 3">
-      <div class="tarjeta"><p class="kicker">I.1</p><h3 class="nombre">Descripción</h3><p><b>Caracterizar</b> la condición y su relación con la población o el entorno. Apoyada en literatura y normativa. Con definición conceptual (qué es) y operacional (cómo se mide).</p></div>
-      <div class="tarjeta"><p class="kicker">I.2</p><h3 class="nombre">Relevancia</h3><p>Por qué el Estado debe incidir, <b>y la magnitud</b> de la población o el entorno. Desde varias dimensiones —jurídica, social, económica, ambiental— con literatura y evidencia (Anexo I).</p></div>
-      <div class="tarjeta"><p class="kicker">I.3</p><h3 class="nombre">Indicador</h3><p>El indicador que <b>medirá la variación</b> de la condición cuando el programa se implemente (Art. 10.3). Mide el estado, no la intervención. Con ficha técnica y fuente oficial.</p></div>
+    <!-- las tres partes: en la guía original, tres fichas en fila; con la letra de la computadora dejaban unos 20
+         caracteres por línea (puerta, 2026-12-05), así que van en una tabla de dos columnas, que cabe en el celular -->
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead><tr><th scope="col">Parte</th><th scope="col">Qué lleva</th></tr></thead>
+        <tbody>
+          <tr><td><b>I.1 · Descripción</b></td><td><b>Caracterizar</b> la condición y su relación con la población o el entorno. Apoyada en literatura y normativa. Con definición conceptual (qué es) y operacional (cómo se mide).</td></tr>
+          <tr><td><b>I.2 · Relevancia</b></td><td>Por qué el Estado debe incidir, <b>y la magnitud</b> de la población o el entorno. Desde varias dimensiones —jurídica, social, económica, ambiental— con literatura y evidencia (Anexo I).</td></tr>
+          <tr><td><b>I.3 · Indicador</b></td><td>El indicador que <b>medirá la variación</b> de la condición cuando el programa se implemente (Art. 10.3). Mide el estado, no la intervención. Con ficha técnica y fuente oficial.</td></tr>
+        </tbody>
+      </table>
     </div>
     <div class="tarjeta">
       <p class="kicker">Pregúntate · Descripción</p>
@@ -1246,14 +1253,18 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
     <p class="kicker">Paso 5 · Trampas frecuentes</p>
     <h2 class="titulo">Dónde se cae el diagnóstico</h2>
     <p class="cuerpo">Errores que aparecen una y otra vez, y que la DGPP marca al revisar un programa (Art. 25). Reconocerlos en cabeza ajena es fácil; el ejercicio es cazarlos en el propio borrador.</p>
-    <div class="tarjeta"><h3 class="nombre">Solución disfrazada de problema</h3><p class="cuerpo">La condición nombra una intervención («falta de X programa») en vez de un estado de las personas. <i>Ayuda:</i> ¿esto está en las personas o en el aparato del Estado?</p></div>
-    <div class="tarjeta"><h3 class="nombre">Confundir magnitud con causa</h3><p class="cuerpo">Colar afirmaciones causales («X provoca Y») en la relevancia. <i>Ayuda:</i> aquí solo dimensionas; la causalidad es la etapa 2 (modelo explicativo).</p></div>
-    <div class="tarjeta"><h3 class="nombre">El compilatorio de citas</h3><p class="cuerpo">Acumular párrafos citados uno tras otro en vez de sintetizar las ideas fuerza. <i>Ayuda:</i> el Anexo II lo prohíbe expresamente: pega cada fuente a tu argumento.</p></div>
-    <div class="tarjeta"><h3 class="nombre">Evidencia observacional como causal robusta</h3><p class="cuerpo">Presentar un estudio de categoría 3 como si probara causalidad directa. <i>Ayuda:</i> declara qué categoría de evidencia (Anexo I) estás usando.</p></div>
-    <div class="tarjeta"><h3 class="nombre">El indicador que mide la intervención</h3><p class="cuerpo">«% de escuelas que recibieron acompañamiento» mide lo que hace el Estado, no el problema en las personas. <i>Ayuda:</i> el indicador de la condición mide el estado, no el gasto ni la actividad.</p></div>
-    <div class="tarjeta"><h3 class="nombre">El dato sin referente</h3><p class="cuerpo">Una cifra sola no dice si el problema es grave o leve. <i>Ayuda:</i> siempre contra una meta, un promedio o un estándar.</p></div>
-    <div class="tarjeta"><h3 class="nombre">La fuente secundaria</h3><p class="cuerpo">Citar a quien cita al INEI, en vez del INEI. <i>Ayuda:</i> ir siempre a la fuente que produce el dato.</p></div>
-    <div class="tarjeta"><h3 class="nombre">La comparación rota</h3><p class="cuerpo">Comparar dos años entre los que cambió la metodología de medición. <i>Ayuda:</i> verificar la ficha técnica antes de armar una serie.</p></div>
+    <!-- las ocho trampas: en la guía original, ocho fichas apiladas; una lista del cuerpo dice lo mismo sin usar la
+         ficha como contenedor por defecto (universales.md §4.2; puerta, 2026-12-05) -->
+    <ul class="cuerpo">
+      <li><b>Solución disfrazada de problema.</b> La condición nombra una intervención («falta de X programa») en vez de un estado de las personas. <i>Ayuda:</i> ¿esto está en las personas o en el aparato del Estado?</li>
+      <li><b>Confundir magnitud con causa.</b> Colar afirmaciones causales («X provoca Y») en la relevancia. <i>Ayuda:</i> aquí solo dimensionas; la causalidad es la etapa 2 (modelo explicativo).</li>
+      <li><b>El compilatorio de citas.</b> Acumular párrafos citados uno tras otro en vez de sintetizar las ideas fuerza. <i>Ayuda:</i> el Anexo II lo prohíbe expresamente: pega cada fuente a tu argumento.</li>
+      <li><b>Evidencia observacional como causal robusta.</b> Presentar un estudio de categoría 3 como si probara causalidad directa. <i>Ayuda:</i> declara qué categoría de evidencia (Anexo I) estás usando.</li>
+      <li><b>El indicador que mide la intervención.</b> «% de escuelas que recibieron acompañamiento» mide lo que hace el Estado, no el problema en las personas. <i>Ayuda:</i> el indicador de la condición mide el estado, no el gasto ni la actividad.</li>
+      <li><b>El dato sin referente.</b> Una cifra sola no dice si el problema es grave o leve. <i>Ayuda:</i> siempre contra una meta, un promedio o un estándar.</li>
+      <li><b>La fuente secundaria.</b> Citar a quien cita al INEI, en vez del INEI. <i>Ayuda:</i> ir siempre a la fuente que produce el dato.</li>
+      <li><b>La comparación rota.</b> Comparar dos años entre los que cambió la metodología de medición. <i>Ayuda:</i> verificar la ficha técnica antes de armar una serie.</li>
+    </ul>
   </section>
 
   <section class="seccion" id="autochequeo">
