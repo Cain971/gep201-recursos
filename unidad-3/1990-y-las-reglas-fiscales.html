@@ -1043,6 +1043,14 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
     .cifras-fila.en-pares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
+  /* las etiquetas de la cabeza se parten si no caben en el celular («Unidad III · Sistema de presupuesto» no cabe
+     en 320 px); la misma solución de las guías «Triángulo estratégico» y «Cuando la solución elige su propio
+     factor» (pendientes.md, 2026-12-05) */
+  .cabeza .etiquetas .etiqueta { white-space: normal; max-width: 100%; }
+
+  /* la cifra suelta, con aire respecto de las columnas de arriba */
+  .seccion > .cifra-dato { margin-top: var(--space-5); }
+
   /* las fuentes de la sección, en su lugar (la guía de origen las juntaba en un recuadro al final del paso 2) */
   .fuentes { display: grid; gap: var(--space-2); }
   .fuentes > * { margin: 0; }
